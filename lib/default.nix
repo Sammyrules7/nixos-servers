@@ -12,6 +12,8 @@
     ./features/hardware.nix
     ./features/sysctl.nix
     ./features/network.nix
+    ./features/k3s.nix
+    ./features/prometheus.nix
   ];
 
   features = {
@@ -27,5 +29,7 @@
     hardware = true;
     sysctl = true;
     network = true;
+    k3s = false;
+    prometheus = false;
   };
 }

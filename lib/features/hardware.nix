@@ -4,7 +4,7 @@
   options.features.hardware = lib.mkEnableOption "Hardware support";
 
   config = lib.mkIf config.features.hardware {
-    hardware.enableRedistributFirmware = true;
+    hardware.enableRedistributableFirmware = true;
     hardware.enableAllHardware = true;
   };
 }
