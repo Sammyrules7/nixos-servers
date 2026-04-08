@@ -19,6 +19,8 @@
       perHost = {
         server1 = import ./hosts/server1.nix;
         server2 = import ./hosts/server2.nix;
+        server3 = import ./hosts/server3.nix;
+        server4 = import ./hosts/server4.nix;
       };
     };
   };
