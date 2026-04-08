@@ -8,6 +8,10 @@
     ./features/fail2ban.nix
     ./features/chrony.nix
     ./features/i18n.nix
+    ./features/logrotate.nix
+    ./features/hardware.nix
+    ./features/sysctl.nix
+    ./features/network.nix
   ];
 
   features = {
@@ -19,5 +23,9 @@
     fail2ban = true;
     chrony = true;
     i18n = true;
+    logrotate = true;
+    hardware = true;
+    sysctl = true;
+    network = true;
   };
 }
