@@ -6,22 +6,42 @@
     colmena.url = "github:zhaofengli/colmena";
   };
 
-  outputs = { self, nixpkgs, colmena }: {
-    colmena = {
-      meta = {
-        nixpkgs = import nixpkgs { system = "x86_64-linux"; };
+  outputs = { self, nixpkgs, colmena }:
+    let
+      overlay = final: prev: {};
+      pkgs = import nixpkgs { system = "x86_64-linux"; overlays = [ overlay ]; };
+    in
+    {
+      nixosConfigurations = {
+        server1 = pkgs.lib.nixosSystem {
+          modules = [ ./hosts/server1.nix ];
+        };
+        server2 = pkgs.lib.nixosSystem {
+          modules = [ ./hosts/server2.nix ];
+        };
+        server3 = pkgs.lib.nixosSystem {
+          modules = [ ./hosts/server3.nix ];
+        };
+        server4 = pkgs.lib.nixosSystem {
+          modules = [ ./hosts/server4.nix ];
+        };
       };
 
-      deploy = {
-        sshUser = "root";
-      };
+      colmena = {
+        meta = {
+          nixpkgs = pkgs;
+        };
 
-      perHost = {
-        server1 = import ./hosts/server1.nix;
-        server2 = import ./hosts/server2.nix;
-        server3 = import ./hosts/server3.nix;
-        server4 = import ./hosts/server4.nix;
+        deploy = {
+          sshUser = "root";
+        };
+
+        perHost = {
+          server1 = import ./hosts/server1.nix;
+          server2 = import ./hosts/server2.nix;
+          server3 = import ./hosts/server3.nix;
+          server4 = import ./hosts/server4.nix;
+        };
       };
     };
-  };
 }
