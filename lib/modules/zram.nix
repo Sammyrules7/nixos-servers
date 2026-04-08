@@ -1,5 +1,0 @@
-{ pkgs, ... }:
-
-{
-  zramSwap.enable = true;
-}
