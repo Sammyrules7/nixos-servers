@@ -8,21 +8,21 @@
 
   outputs = { self, nixpkgs, colmena }:
     let
-      overlay = final: prev: {};
-      pkgs = import nixpkgs { system = "x86_64-linux"; overlays = [ overlay ]; };
+      pkgs = import nixpkgs { system = "x86_64-linux"; };
+      lib = nixpkgs.lib;
     in
     {
       nixosConfigurations = {
-        server1 = pkgs.lib.nixosSystem {
+        server1 = lib.nixosSystem {
           modules = [ ./hosts/server1.nix ];
         };
-        server2 = pkgs.lib.nixosSystem {
+        server2 = lib.nixosSystem {
           modules = [ ./hosts/server2.nix ];
         };
-        server3 = pkgs.lib.nixosSystem {
+        server3 = lib.nixosSystem {
           modules = [ ./hosts/server3.nix ];
         };
-        server4 = pkgs.lib.nixosSystem {
+        server4 = lib.nixosSystem {
           modules = [ ./hosts/server4.nix ];
         };
       };
